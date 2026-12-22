@@ -36,8 +36,15 @@
     }
 
     .message-notifyhub-table tbody tr {
+        display: flex;
+        flex-direction: column;
         padding: .75rem .5rem;
         border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    /* The channel's name heads its card; its place in the order follows. */
+    .message-notifyhub-table tbody th {
+        order: -1;
     }
 
     .message-notifyhub-table tbody th,
