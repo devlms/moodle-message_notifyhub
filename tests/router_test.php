@@ -24,6 +24,9 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/fixtures/fake_output.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\router::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\channels::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\log::class)]
 /**
  * Routing: one copy per user, on the first channel that delivers, in the admin's order.
  *

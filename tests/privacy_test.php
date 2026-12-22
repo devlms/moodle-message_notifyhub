@@ -23,6 +23,7 @@ use core_privacy\local\request\writer;
 use message_notifyhub\local\log;
 use message_notifyhub\privacy\provider;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\privacy\provider::class)]
 /**
  * Privacy: a user's delivery rows are exported and deleted.
  *

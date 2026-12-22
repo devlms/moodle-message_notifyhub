@@ -42,29 +42,29 @@
 
     <h3 class="mt-4">{{#str}} channels, message_notifyhub {{/str}}</h3>
     {{#haschannels}}
-    <table class="generaltable" id="message-notifyhub-channels">
+    <table role="table" class="table generaltable message-notifyhub-table" id="message-notifyhub-channels">
         <caption class="accesshide">{{#str}} channels, message_notifyhub {{/str}}</caption>
-        <thead><tr>
-            <th scope="col">{{#str}} order, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} channel, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} inhub, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} sent7, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} failed7, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} actions, message_notifyhub {{/str}}</th>
+        <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">{{#str}} order, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} channel, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} inhub, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} sent7, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} failed7, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} actions, message_notifyhub {{/str}}</th>
         </tr></thead>
-        <tbody>
+        <tbody role="rowgroup">
         {{#channels}}
-            <tr data-channel="{{name}}">
-                <td>{{position}}</td>
-                <th scope="row">{{label}}</th>
-                <td>{{#on}}<span class="badge bg-success text-white">{{#str}} on, message_notifyhub {{/str}}</span>{{/on}}{{^on}}<span class="badge bg-secondary">{{#str}} off, message_notifyhub {{/str}}</span>{{/on}}</td>
-                <td>{{sent}}</td>
-                <td>{{failed}}</td>
-                <td class="text-nowrap">
-                    {{#upurl}}<a href="{{upurl}}" class="me-1">{{#pix}} t/up, core, {{#str}} moveup, message_notifyhub, {{label}} {{/str}} {{/pix}}</a>{{/upurl}}{{^upurl}}<span class="icon me-1" aria-hidden="true"></span>{{/upurl}}
-                    {{#downurl}}<a href="{{downurl}}" class="me-2">{{#pix}} t/down, core, {{#str}} movedown, message_notifyhub, {{label}} {{/str}} {{/pix}}</a>{{/downurl}}{{^downurl}}<span class="icon me-2" aria-hidden="true"></span>{{/downurl}}
+            <tr role="row" data-channel="{{name}}">
+                <td role="cell" data-label="{{#str}} order, message_notifyhub {{/str}}">{{position}}</td>
+                <th scope="row" role="rowheader">{{label}}</th>
+                <td role="cell" data-label="{{#str}} inhub, message_notifyhub {{/str}}">{{#on}}<span class="badge bg-success text-white">{{#str}} on, message_notifyhub {{/str}}</span>{{/on}}{{^on}}<span class="badge bg-secondary">{{#str}} off, message_notifyhub {{/str}}</span>{{/on}}</td>
+                <td role="cell" data-label="{{#str}} sent7, message_notifyhub {{/str}}">{{sent}}</td>
+                <td role="cell" data-label="{{#str}} failed7, message_notifyhub {{/str}}">{{failed}}</td>
+                <td role="cell" class="message-notifyhub-actions">
+                    {{#upurl}}<a href="{{upurl}}" class="me-1">{{#pix}} t/up, core, {{#str}} moveup, message_notifyhub, {{label}} {{/str}} {{/pix}}</a>{{/upurl}}{{^upurl}}<span class="icon me-1 message-notifyhub-gap" aria-hidden="true"></span>{{/upurl}}
+                    {{#downurl}}<a href="{{downurl}}" class="me-2">{{#pix}} t/down, core, {{#str}} movedown, message_notifyhub, {{label}} {{/str}} {{/pix}}</a>{{/downurl}}{{^downurl}}<span class="icon me-2 message-notifyhub-gap" aria-hidden="true"></span>{{/downurl}}
                     <a href="{{testurl}}" class="btn btn-sm btn-outline-secondary me-2">{{#str}} sendtest, message_notifyhub, {{label}} {{/str}}</a>
-                    <a href="{{toggleurl}}">{{#on}}{{#str}} turnoff, message_notifyhub, {{label}} {{/str}}{{/on}}{{^on}}{{#str}} turnon, message_notifyhub, {{label}} {{/str}}{{/on}}</a>
+                    <a href="{{toggleurl}}" class="d-inline-block">{{#on}}{{#str}} turnoff, message_notifyhub, {{label}} {{/str}}{{/on}}{{^on}}{{#str}} turnon, message_notifyhub, {{label}} {{/str}}{{/on}}</a>
                 </td>
             </tr>
         {{/channels}}
@@ -75,15 +75,15 @@
 
     <h3 class="mt-4">{{#str}} smsheading, message_notifyhub {{/str}}</h3>
     {{#sms.0}}
-    <table class="generaltable" id="message-notifyhub-sms">
+    <table role="table" class="table generaltable message-notifyhub-table" id="message-notifyhub-sms">
         <caption class="accesshide">{{#str}} smsheading, message_notifyhub {{/str}}</caption>
-        <thead><tr>
-            <th scope="col">{{#str}} gateway, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} sent7, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} failed7, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} pending, message_notifyhub {{/str}}</th>
+        <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">{{#str}} gateway, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} sent7, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} failed7, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} pending, message_notifyhub {{/str}}</th>
         </tr></thead>
-        <tbody>{{#sms}}<tr><th scope="row">{{name}}</th><td>{{sent}}</td><td>{{failed}}</td><td>{{pending}}</td></tr>{{/sms}}</tbody>
+        <tbody role="rowgroup">{{#sms}}<tr role="row"><th scope="row" role="rowheader">{{name}}</th><td role="cell" data-label="{{#str}} sent7, message_notifyhub {{/str}}">{{sent}}</td><td role="cell" data-label="{{#str}} failed7, message_notifyhub {{/str}}">{{failed}}</td><td role="cell" data-label="{{#str}} pending, message_notifyhub {{/str}}">{{pending}}</td></tr>{{/sms}}</tbody>
     </table>
     {{/sms.0}}
     {{^sms.0}}<p>{{#str}} nosms, message_notifyhub {{/str}}</p>{{/sms.0}}
@@ -96,20 +96,20 @@
 
     <h3 class="mt-4">{{#str}} recent, message_notifyhub {{/str}}</h3>
     {{#deliveries.0}}
-    <table class="generaltable" id="message-notifyhub-log">
+    <table role="table" class="table generaltable message-notifyhub-table" id="message-notifyhub-log">
         <caption class="accesshide">{{#str}} recent, message_notifyhub {{/str}}</caption>
-        <thead><tr>
-            <th scope="col">{{#str}} time, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} user, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} notification, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} channel, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} status, message_notifyhub {{/str}}</th>
+        <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">{{#str}} time, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} user, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} notification, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} channel, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} status, message_notifyhub {{/str}}</th>
         </tr></thead>
-        <tbody>
+        <tbody role="rowgroup">
         {{#deliveries}}
-            <tr><td>{{time}}</td><td>{{#userurl}}<a href="{{userurl}}">{{user}}</a>{{/userurl}}{{^userurl}}{{user}}{{/userurl}}</td>
-                <td>{{notification}}</td><td>{{channel}}</td>
-                <td>{{#ok}}<span class="badge bg-success text-white">{{status}}</span>{{/ok}}{{^ok}}<span class="badge bg-danger text-white">{{status}}</span>{{/ok}}</td></tr>
+            <tr role="row"><td role="cell" data-label="{{#str}} time, message_notifyhub {{/str}}">{{time}}</td><td role="cell" data-label="{{#str}} user, message_notifyhub {{/str}}">{{#userurl}}<a href="{{userurl}}">{{user}}</a>{{/userurl}}{{^userurl}}{{user}}{{/userurl}}</td>
+                <td role="cell" data-label="{{#str}} notification, message_notifyhub {{/str}}">{{notification}}</td><td role="cell" data-label="{{#str}} channel, message_notifyhub {{/str}}">{{channel}}</td>
+                <td role="cell" data-label="{{#str}} status, message_notifyhub {{/str}}">{{#ok}}<span class="badge bg-success text-white">{{status}}</span>{{/ok}}{{^ok}}<span class="badge bg-danger text-white">{{status}}</span>{{/ok}}</td></tr>
         {{/deliveries}}
         </tbody>
     </table>
@@ -118,18 +118,18 @@
 
     <h3 class="mt-4">{{#str}} install, message_notifyhub {{/str}}</h3>
     <p>{{#str}} installintro, message_notifyhub {{/str}}</p>
-    <table class="generaltable" id="message-notifyhub-catalogue">
+    <table role="table" class="table generaltable message-notifyhub-table" id="message-notifyhub-catalogue">
         <caption class="accesshide">{{#str}} install, message_notifyhub {{/str}}</caption>
-        <thead><tr>
-            <th scope="col">{{#str}} channel, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} kind, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} regions, message_notifyhub {{/str}}</th>
-            <th scope="col">{{#str}} actions, message_notifyhub {{/str}}</th>
+        <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">{{#str}} channel, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} kind, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} regions, message_notifyhub {{/str}}</th>
+            <th scope="col" role="columnheader">{{#str}} actions, message_notifyhub {{/str}}</th>
         </tr></thead>
-        <tbody>
+        <tbody role="rowgroup">
         {{#catalogue}}
-            <tr><th scope="row"><a href="{{guide}}">{{label}}</a></th><td>{{kind}}</td><td>{{regions}}</td>
-                <td>
+            <tr role="row"><th scope="row" role="rowheader"><a href="{{guide}}">{{label}}</a></th><td role="cell" data-label="{{#str}} kind, message_notifyhub {{/str}}">{{kind}}</td><td role="cell" data-label="{{#str}} regions, message_notifyhub {{/str}}">{{regions}}</td>
+                <td role="cell">
                     {{#installed}}<span class="badge bg-success text-white">{{#str}} installed, message_notifyhub {{/str}}</span>{{/installed}}
                     {{#caninstall}}
                     <form method="post" action="{{actionurl}}" class="d-inline">

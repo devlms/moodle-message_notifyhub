@@ -1,0 +1,70 @@
+/* Notification hub. Scoped to the plugin; colours follow the site theme. */
+.message-notifyhub-table td,
+.message-notifyhub-table th {
+    vertical-align: middle;
+}
+
+.message-notifyhub-actions {
+    white-space: nowrap;
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .message-notifyhub-gap {
+        display: none;
+    }
+
+    .message-notifyhub-table tbody td .btn {
+        margin: .25rem 0;
+    }
+
+    .message-notifyhub-table,
+    .message-notifyhub-table tbody,
+    .message-notifyhub-table tr,
+    .message-notifyhub-table tbody th,
+    .message-notifyhub-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .message-notifyhub-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .message-notifyhub-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .message-notifyhub-table tbody th,
+    .message-notifyhub-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .message-notifyhub-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .message-notifyhub-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .message-notifyhub-table tbody td:empty {
+        display: none;
+    }
+}

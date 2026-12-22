@@ -4,6 +4,8 @@ One place to control how Moodle reaches people: app notifications, chat apps, SM
 
 Moodle sends a notification to every output a user has switched on, and does not notice when one fails. The hub is an output that sends each notification **once**, through the first channel the user has actually set up, and tries the next channel when one fails. Students who use the ntfy app get it there; students who set up nothing still get the email.
 
+![The hub page: channels in the order they are tried, deliveries in the last 7 days, and channels you can install.](docs/screenshots/hub.png)
+
 ## What it does
 
 - **One copy, best channel first.** You order the channels (for example ntfy, then Telegram, then email). For each user the hub skips channels they have not set up, and channels that already get that notification for them, so nobody gets it twice.

@@ -23,6 +23,12 @@ use message_notifyhub\local\releases;
 use message_notifyhub\local\signature;
 use message_notifyhub\local\sms;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_output_notifyhub::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\observer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\sms::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\installer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\releases::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\message_notifyhub\local\signature::class)]
 /**
  * The hub inside Moodle: real message_send, failed emails, SMS results, installing channels.
  *
